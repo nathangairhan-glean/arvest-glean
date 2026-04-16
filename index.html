@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arvest Interactive Customer Brief</title>
+  <style>
+    :root{
+      --bg:#00457C;
+      --panel:#ffffff;
+      --text:#1d1d1f;
+      --muted:#6e6e73;
+      --line:rgba(0,0,0,0.08);
+      --blue:#0071e3;
+      --blue-soft:rgba(0,113,227,0.10);
+      --navy:#173b67;
+      --teal:#0f8a8a;
+      --gold:#b88013;
+      --green:#2d7c56;
+      --rose:#a54f77;
+      --purple:#6d56c9;
+      --shadow:0 1px 3px rgba(0,0,0,0.08), 0 12px 28px rgba(0,0,0,0.06);
+      --radius:24px;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+
+    .shell{
+      max-width:1180px;
+      margin:0 auto;
+      padding:28px 22px 80px;
+    }
+
+    .brand-lockup{
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      margin-bottom:22px;
+      padding-bottom:20px;
+      border-bottom:1px solid rgba(0,69,124,0.12);
+      position:relative;
+      z-index:1;
+    }
+
+    .brand-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px 18px;
+      border-radius:18px;
+      background:#ffffff;
+      box-shadow:0 10px 24px rgba(0,0,0,0.08);
+    }
+
+    .brand-badge img{
+      display:block;
+      height:105px;
+      width:auto;
+    }
+
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.92));
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:34px 34px 28px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      animation:fadeUp .45s ease both;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:auto -120px -120px auto;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(0,113,227,0.12), rgba(0,113,227,0));
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:14px;
+    }
+
+    .eyebrow .dot{
+      width:8px;height:8px;border-radius:50%;background:var(--blue);
+      box-shadow:0 0 0 6px rgba(0,113,227,0.10);
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(34px, 5vw, 56px);
+      line-height:1.02;
+      letter-spacing:-0.03em;
+      font-weight:650;
+      max-width:860px;
+    }
+
+    .subhead{
+      margin:16px 0 0;
+      max-width:860px;
+      color:var(--muted);
+      font-size:18px;
+    }
+
+    .quick-grid{
+      margin-top:26px;
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0, 1fr));
+      gap:14px;
+    }
+
+    .quick-card{
+      background:rgba(255,255,255,0.72);
+      backdrop-filter:blur(18px);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+      transition:transform .18s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+
+    .quick-card:hover{ transform:translateY(-2px); box-shadow:var(--shadow); }
+    .quick-card h3{
+      margin:0 0 6px;
+      font-size:14px;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .quick-card p{ margin:0; font-size:16px; line-height:1.35; }
+
+    .section{
+      margin-top:24px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      animation:fadeUp .45s ease both;
+    }
+
+    .section-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:16px;
+      margin-bottom:22px;
+    }
+
+    .section-title{
+      margin:0;
+      font-size:30px;
+      letter-spacing:-0.02em;
+      line-height:1.05;
+    }
+
+    .section-note{
+      margin:6px 0 0;
+      color:var(--muted);
+      max-width:720px;
+    }
+
+    .priority-grid,
+    .diff-grid,
+    .proof-grid{
+      display:grid;
+      gap:16px;
+    }
+
+    .priority-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .diff-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .proof-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+
+    .why-list{
+      display:grid;
+      gap:14px;
+    }
+
+    .why-item{
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:#fff;
+      overflow:hidden;
+      transition:box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .why-item:hover{
+      box-shadow:var(--shadow);
+      border-color:rgba(0,113,227,0.18);
+    }
+
+    .why-item summary{
+      list-style:none;
+      cursor:pointer;
+      padding:22px 24px;
+      font-size:22px;
+      line-height:1.15;
+      letter-spacing:-0.02em;
+      font-weight:650;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .why-item summary::-webkit-details-marker{
+      display:none;
+    }
+
+    .why-item summary::after{
+      content:'+';
+      font-size:28px;
+      line-height:1;
+      color:var(--blue);
+      flex:0 0 auto;
+    }
+
+    .why-item[open] summary::after{
+      content:'−';
+    }
+
+    .why-body{
+      padding:0 24px 22px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.55;
+    }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:22px;
+      background:#fff;
+      transition:transform .16s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow);
+      border-color:rgba(0,113,227,0.18);
+    }
+
+    .kicker{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .card h3{
+      margin:0 0 8px;
+      font-size:22px;
+      line-height:1.15;
+      letter-spacing:-0.02em;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:16px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border-radius:999px;
+      padding:9px 12px;
+      background:var(--blue-soft);
+      color:var(--blue);
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .usecase-layout{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:24px;
+      align-items:start;
+    }
+
+    .honey-wrap{
+      padding:10px 4px 4px;
+    }
+
+    .honeycomb{
+      max-width:620px;
+      margin:0 auto;
+      padding:8px 0 18px;
+    }
+
+    .honeycomb-svg{
+      display:block;
+      width:100%;
+      height:auto;
+      overflow:visible;
+    }
+
+    .hex-node{
+      cursor:pointer;
+      outline:none;
+    }
+
+    .hex-shape{
+      stroke:rgba(255,255,255,0.34);
+      stroke-width:1.25;
+      filter:drop-shadow(0 10px 18px rgba(0,0,0,0.14));
+      transition:stroke .2s ease, stroke-width .2s ease, filter .2s ease;
+    }
+
+    .hex-node:hover .hex-shape{
+      filter:drop-shadow(0 14px 22px rgba(0,0,0,0.18));
+    }
+
+    .hex-node.active .hex-shape,
+    .hex-node:focus .hex-shape{
+      stroke:rgba(0,113,227,0.6);
+      stroke-width:5;
+      filter:drop-shadow(0 14px 24px rgba(0,0,0,0.18)) drop-shadow(0 0 10px rgba(0,113,227,0.18));
+    }
+
+    .hex-mini{
+      fill:rgba(255,255,255,0.8);
+      font-size:11px;
+      font-weight:600;
+      letter-spacing:1.5px;
+    }
+
+    .hex-label{
+      fill:#fff;
+      font-size:17px;
+      font-weight:700;
+      letter-spacing:-0.02em;
+    }
+
+    .detail-panel{
+      position:sticky;
+      top:18px;
+      background:linear-gradient(180deg,#fff, #fbfbfd);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:24px;
+      min-height:560px;
+    }
+
+    .detail-accent{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+
+    .accent-chip{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--blue);
+      box-shadow:0 0 0 6px rgba(0,113,227,0.10);
+    }
+
+    .detail-panel h3{
+      margin:0;
+      font-size:30px;
+      letter-spacing:-0.03em;
+      line-height:1.05;
+    }
+
+    .detail-panel .summary{
+      margin:12px 0 18px;
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .detail-grid{
+      display:grid;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .detail-item{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      background:#fff;
+    }
+
+    .detail-item strong{
+      display:block;
+      margin-bottom:5px;
+      font-size:15px;
+      line-height:1.3;
+    }
+
+    .detail-item span{
+      color:var(--muted);
+      font-size:14px;
+      display:block;
+    }
+
+    .tag-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:16px;
+    }
+
+    .tag{
+      padding:8px 11px;
+      border-radius:999px;
+      background:#f2f2f4;
+      color:#3a3a3c;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .proof-card{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .proof-card .logo-line{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .proof-card .company{
+      font-size:26px;
+      font-weight:650;
+      letter-spacing:-0.03em;
+    }
+
+    .proof-card .industry{
+      color:var(--muted);
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .metric-strip{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:10px;
+      margin:18px 0;
+    }
+
+    .metric{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:#fbfbfd;
+    }
+
+    .metric .value{
+      font-size:22px;
+      font-weight:700;
+      letter-spacing:-0.03em;
+      line-height:1;
+    }
+
+    .metric .label{
+      margin-top:6px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--muted);
+    }
+
+    .mini-list{
+      margin:14px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+    }
+
+    .mini-list li{ margin:8px 0; }
+    .footer-note{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .story-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .story-tile{
+      background:#fbfbfd;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px;
+    }
+
+    .story-tile h4{
+      margin:0 0 8px;
+      font-size:16px;
+      line-height:1.2;
+    }
+
+    .story-tile p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .toolbar{
+      position:sticky;
+      top:10px;
+      z-index:20;
+      display:flex;
+      justify-content:flex-end;
+      margin:0 0 12px;
+    }
+
+    .toolbar .glass{
+      display:inline-flex;
+      gap:8px;
+      padding:8px;
+      background:rgba(255,255,255,0.75);
+      border:1px solid var(--line);
+      border-radius:999px;
+      backdrop-filter:blur(18px);
+      box-shadow:0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .toolbar button{
+      border:none;
+      background:#fff;
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:13px;
+      cursor:pointer;
+      transition:transform .15s ease, background-color .2s ease, color .2s ease;
+    }
+
+    .toolbar button:hover{ background:#f2f7ff; color:var(--blue); }
+    .toolbar button:active{ transform:scale(.97); }
+
+    button:focus-visible,
+    .hex:focus-visible{
+      outline:none;
+      box-shadow:0 0 0 3px rgba(0,113,227,0.28);
+      border-radius:16px;
+    }
+
+    .fade-card{ animation:fadeUp .45s ease both; }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform:translateY(14px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    @media (max-width: 980px){
+      .quick-grid,
+      .priority-grid,
+      .diff-grid,
+      .proof-grid,
+      .story-grid,
+      .usecase-layout{
+        grid-template-columns:1fr;
+      }
+      .detail-panel{ min-height:auto; position:relative; top:auto; }
+      .honeycomb{ grid-template-columns:repeat(2, minmax(120px, 1fr)); }
+      .hex:nth-child(2),
+      .hex:nth-child(4),
+      .hex:nth-child(6),
+      .hex:nth-child(8){ margin-top:0; }
+    }
+
+    @media (max-width: 640px){
+      .shell{ padding:18px 14px 60px; }
+      .hero, .section{ padding:22px; border-radius:24px; }
+      .quick-grid{ grid-template-columns:1fr; }
+      .metric-strip{ grid-template-columns:1fr; }
+      .honeycomb{ gap:12px; }
+      .hex{ max-width:none; }
+      .section-title{ font-size:26px; }
+    }
+
+    @media print {
+      @page {
+        margin: 0;
+        size: 8.5in 999in;
+      }
+
+      body {
+        margin: 0;
+        padding: 0.4in 0.6in;
+        background: #fff;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .container, .dashboard, .shell, main {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      section, [class*="section"], .header {
+        margin-bottom: 20px !important;
+      }
+
+      [class*="card"], [class*="Card"] {
+        padding: 18px !important;
+        box-shadow: none !important;
+        border: 1px solid rgba(0,0,0,0.08);
+      }
+
+      [class*="grid"], [class*="row"] {
+        gap: 10px !important;
+        margin-bottom: 20px !important;
+      }
+
+      [class*="chart"], [class*="Chart"] {
+        height: 240px !important;
+      }
+
+      [class*="chart"][class*="tall"], [class*="Chart"][class*="tall"],
+      [class*="chart"][class*="full"], [class*="Chart"][class*="full"] {
+        height: 280px !important;
+      }
+
+      [class*="quote-list"], [class*="scroll"],
+      [style*="max-height"], [style*="overflow"] {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      [class*="tab-panel"], [class*="tabpanel"] {
+        display: block !important;
+      }
+
+      [class*="tab-bar"], [class*="tabs"]:not([class*="panel"]) {
+        display: none !important;
+      }
+
+      [class*="fade"], [class*="animate"], [class*="slide"] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      button, [role="button"], .interactive-only {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="toolbar interactive-only">
+      <div class="glass">
+        <button onclick="document.getElementById('priorities').scrollIntoView({behavior:'smooth'})">What Arvest wants</button>
+        <button onclick="document.getElementById('usecases').scrollIntoView({behavior:'smooth'})">Use-case map</button>
+        <button onclick="document.getElementById('proof').scrollIntoView({behavior:'smooth'})">Proof points</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="brand-lockup">
+        <div class="brand-badge">
+          <img src="https://cdn.cookielaw.org/logos/6172babb-2745-4cff-9039-b1406add1ba4/fada2104-882f-43bd-a08d-f4edf8f3a307/3e6cb5bb-d360-42fe-9fb3-5981de87d38f/Arvest_Blue.png" alt="Arvest logo" />
+        </div>
+      </div>
+      <h1>Leading AI Transformation at Arvest with Confidence</h1>
+      <p class="subhead">
+        We can help Arvest unify knowledge, simplify employee workflows, and scale AI adoption securely across the bank.
+      </p>
+
+      <div class="quick-grid">
+        <div class="quick-card">
+          <h3>Unified experience</h3>
+          <p>One simple AI experience across the tools employees already use every day.</p>
+        </div>
+        <div class="quick-card">
+          <h3>Faster service</h3>
+          <p>Quicker answers for teams in ServiceNow, operations, lending, and support.</p>
+        </div>
+        <div class="quick-card">
+          <h3>Higher-value work</h3>
+          <p>More time spent on customer impact and less time spent searching or rework.</p>
+        </div>
+        <div class="quick-card">
+          <h3>Trusted rollout</h3>
+          <p>Secure, governed AI adoption that scales confidently across the bank.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="priorities">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">What Arvest is looking for</h2>
+          <p class="section-note">A practical AI platform that is easy to use, delivers quick wins, and can scale safely across the bank.</p>
+        </div>
+      </div>
+
+      <div class="priority-grid">
+        <div class="card fade-card">
+          <h3>One place to work</h3>
+          <p>A single AI experience across systems so employees can find answers and take action faster.</p>
+        </div>
+
+        <div class="card fade-card">
+          <h3>Better service and productivity</h3>
+          <p>Faster support, quicker decisions, and more time spent on customers instead of searching.</p>
+        </div>
+
+        <div class="card fade-card">
+          <h3>High-value banking use cases</h3>
+          <p>Strong support for lending, operations, fraud, and service workflows where time and accuracy matter.</p>
+        </div>
+
+        <div class="card fade-card">
+          <h3>Security and trust</h3>
+          <p>Permission-aware AI with the governance needed to expand confidently across the organization.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Why Glean</h2>
+          <p class="section-note">Glean gives Arvest one secure platform to work, experiment, govern, and scale AI without locking into a single model or creating more sprawl.</p>
+        </div>
+      </div>
+
+      <div class="why-list">
+        <details class="why-item" open>
+          <summary>Freedom to use the right LLM for the job</summary>
+          <div class="why-body">Arvest does not need to pick one horse and hope it wins. Glean gives the bank flexibility to take advantage of leading models as the market evolves, while keeping one consistent experience for employees and one platform for experimentation.</div>
+        </details>
+
+        <details class="why-item">
+          <summary>One place to work, experiment, and scale</summary>
+          <div class="why-body">Instead of spreading AI across disconnected tools, Glean gives Arvest one place to search, assist, act, and build. That creates a better employee experience and a cleaner path from pilot use cases to scaled adoption.</div>
+        </details>
+
+        <details class="why-item">
+          <summary>Security and permission-aware AI built in</summary>
+          <div class="why-body">Security is foundational. Glean respects permissions, keeps answers grounded in the right enterprise context, and helps Arvest scale AI in a way that is more controlled, trusted, and appropriate for a regulated environment.</div>
+        </details>
+
+        <details class="why-item">
+          <summary>Embedded AI reporting inside the platform</summary>
+          <div class="why-body">Because reporting is part of the platform, Arvest can understand adoption and impact more clearly: who is using AI, how usage differs by person, department, and segment, where productivity is improving, and which workflows or agents are driving value.</div>
+        </details>
+
+        <details class="why-item">
+          <summary>Governance for agent deployment and lifecycle management</summary>
+          <div class="why-body">Governance will matter as much as capability. Glean gives Arvest a path to standardize how agents are created, templated, reviewed, and approved with IT involved, helping limit rogue agents, reduce sprawl, and support cleaner reclamation if an agent owner leaves the company.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="usecases">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Interactive use-case map</h2>
+        </div>
+      </div>
+
+      <div class="usecase-layout">
+        <div class="honey-wrap">
+          <div class="honeycomb" id="honeycomb"></div>
+        </div>
+
+        <aside class="detail-panel">
+          <div class="detail-accent"><span class="accent-chip" id="detailAccent"></span>Selected segment</div>
+          <h3 id="detailTitle">Cross-Bank / Enterprise AI</h3>
+          <p class="summary" id="detailSummary"></p>
+          <div class="tag-row" id="detailTags"></div>
+          <div class="detail-grid" id="detailGrid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="proof">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Financial Services Case Studies</h2>
+          <p class="section-note">These are the two public references that map best to Arvest’s likely priorities: secure enterprise knowledge access, productivity gains, compliance-sensitive workflows, and scalable agent adoption.</p>
+        </div>
+      </div>
+
+      <div class="proof-grid">
+        <div class="card proof-card">
+          <div class="logo-line">
+            <div>
+              <div class="industry">Global banking</div>
+              <div class="company">DBS</div>
+            </div>
+            <img src="https://static.cdnlogo.com/logos/d/45/dbs-bank.svg" alt="DBS logo" style="height:42px;width:auto;max-width:120px;object-fit:contain;" />
+          </div>
+
+          <p>DBS was looking for an integrated AI solution across systems that could break down silos, combine enterprise and external knowledge, and meet strict safety and security requirements.</p>
+
+          <div class="metric-strip">
+            <div class="metric">
+              <div class="value">40,000+</div>
+              <div class="label">Glean users</div>
+            </div>
+            <div class="metric">
+              <div class="value">Up to 10%</div>
+              <div class="label">Work hours freed</div>
+            </div>
+            <div class="metric">
+              <div class="value">Natural language</div>
+              <div class="label">Agent builder access</div>
+            </div>
+          </div>
+
+          <div class="story-grid">
+            <div class="story-tile">
+              <h4>What they use Glean for</h4>
+              <p>Enterprise search, support agents, HR support, and scalable AI access across the bank.</p>
+            </div>
+            <div class="story-tile">
+              <h4>ROI</h4>
+              <p>Faster support resolution, deflected HR questions, and up to 10% of employee time shifted back to more meaningful work.</p>
+            </div>
+            <div class="story-tile">
+              <h4>Why Glean fit</h4>
+              <p>DBS needed secure scale, broad connectivity, and an AI layer employees could actually use without oversharing risk.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card proof-card">
+          <div class="logo-line">
+            <div>
+              <div class="industry">Digital financial services</div>
+              <div class="company">GCash</div>
+            </div>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/GCash_logo.svg" alt="GCash logo" style="height:42px;width:auto;max-width:120px;object-fit:contain;" />
+          </div>
+
+          <p>GCash needed a centralized, searchable intranet and a way to stitch together fragmented knowledge across applications while supporting compliance-heavy teams and broader AI innovation.</p>
+
+          <div class="metric-strip">
+            <div class="metric">
+              <div class="value">2–3 hrs</div>
+              <div class="label">Saved per employee per week</div>
+            </div>
+            <div class="metric">
+              <div class="value">90%+</div>
+              <div class="label">Adoption in some departments</div>
+            </div>
+            <div class="metric">
+              <div class="value">1 per BU</div>
+              <div class="label">Agent ambition</div>
+            </div>
+          </div>
+
+          <div class="story-grid">
+            <div class="story-tile">
+              <h4>What they use Glean for</h4>
+              <p>Unified knowledge access, compliance context, and citizen-built agents across the business.</p>
+            </div>
+            <div class="story-tile">
+              <h4>ROI</h4>
+              <p>Hours saved every week, stronger internal focus, and a path to faster support-ticket turnaround with broader agent adoption.</p>
+            </div>
+            <div class="story-tile">
+              <h4>Why Glean fit</h4>
+              <p>GCash needed context across sources, fast deployment, and an agent builder that could empower teams without heavy technical lift.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-note">If you want to make this more overtly bank-specific in a live conversation, DBS is the best anchor for secure enterprise AI inside a bank, while GCash is the strongest public example for broad financial-services adoption, compliance context, and agent-led scale.</p>
+    </section>
+  </main>
+
+  <script>
+    const segmentData = [
+      {
+        id: 'cross-bank',
+        title: 'Cross-Bank / Enterprise AI',
+        short: 'Enterprise AI',
+        color: '#173b67',
+        summary: 'The broadest opportunity: one AI layer that helps every employee find information, act with context, and surface next-best actions across the bank.',
+        tags: ['Enterprise productivity','Cross-sell','Alerts','Live KPIs'],
+        useCases: [
+          { title: 'Personal knowledge worker for every employee', detail: 'Give teams one conversational entry point to unsiloed data so work moves faster regardless of system or repository.' },
+          { title: 'Next-best product and service recommendations', detail: 'Use unified customer and market context to surface prescriptive cross-sell and outreach opportunities.' },
+          { title: 'Context-rich outreach alerting', detail: 'Notify bankers when critical outreach is needed and explain why, so action is faster and better informed.' },
+          { title: 'Live KPI and trend visibility', detail: 'Track performance and risk in real time rather than waiting on manually compiled reporting.' }
+        ]
+      },
+      {
+        id: 'mortgage',
+        title: 'Mortgage',
+        short: 'Mortgage',
+        color: '#0f8a8a',
+        summary: 'Mortgage is one of the clearest near-term lanes because it combines relationship intelligence, production insight, and highly actionable outreach.',
+        tags: ['Realtor insight','Loan officer enablement','Targeted outreach'],
+        useCases: [
+          { title: 'Realtor performance analysis', detail: 'Review and summarize realtor performance, geography, and opportunity to focus coverage where it matters most.' },
+          { title: 'Loan officer recruiting and retention', detail: 'Use production signals and performance trends to recruit better and retain top producers.' },
+          { title: 'High-value pairing analysis', detail: 'Analyze realtor and loan officer relationships to find the best pairings and the biggest white-space gaps.' },
+          { title: 'Prescriptive outreach campaigns', detail: 'Generate targeted outreach based on referral trends, close-rate patterns, and demographic opportunities such as Hispanic community growth.' }
+        ]
+      },
+      {
+        id: 'credit',
+        title: 'Loan Lending / Credit',
+        short: 'Credit',
+        color: '#2d7c56',
+        summary: 'This is the workflow lane where Glean can reduce analysis time, standardize quality, and accelerate the path from intake to decision.',
+        tags: ['Underwriting','Term sheets','Risk analysis'],
+        useCases: [
+          { title: 'Complex deal structuring support', detail: 'Help teams think through terms, collateral, and scenarios without starting from scratch each time.' },
+          { title: 'Auto-draft term sheets', detail: 'Turn deal parameters and policy context into strong first drafts that bankers can refine.' },
+          { title: 'Underwriting step automation', detail: 'Standardize checklists, pre-analysis, and document review so throughput improves without losing control.' },
+          { title: 'Financial summary and risk highlighting', detail: 'Pull out the key indicators and risk factors faster so analysts spend more time on judgment and less on assembly.' }
+        ]
+      },
+      {
+        id: 'private',
+        title: 'Private Banking',
+        short: 'Private',
+        color: '#6d56c9',
+        summary: 'Private Banking blends document-heavy review, recurring reporting, and highly tailored client service—an ideal fit for secure AI assistance.',
+        tags: ['Audit support','Regulatory reporting','Client outreach'],
+        useCases: [
+          { title: 'Annual audit document review', detail: 'Find, review, and compare large volumes of documents quickly across repositories.' },
+          { title: 'Recurring report generation', detail: 'Automate sweep reports and recurring regulatory or internal reports that consume expert time.' },
+          { title: 'Fair-lending review support', detail: 'Combine document and data analysis to accelerate internal review workflows.' },
+          { title: 'Customized high-value client outreach', detail: 'Generate messaging, next-best actions, and follow-up recommendations for priority relationships.' }
+        ]
+      },
+      {
+        id: 'wealth',
+        title: 'Wealth Management',
+        short: 'Wealth',
+        color: '#b88013',
+        summary: 'Wealth Management is a strong fit where relationship depth, prep time, and cross-sell intelligence directly affect growth and client experience.',
+        tags: ['Client briefs','Prospecting','Cross-sell'],
+        useCases: [
+          { title: 'Auto-generate asset reports and research briefs', detail: 'Shorten prep time for high-value client conversations and annual reviews.' },
+          { title: 'Prospect identification from external and proxy data', detail: 'Find high-potential targets with stronger context before outreach starts.' },
+          { title: 'Internal referral and book-of-business expansion', detail: 'Surface warm pathways and cross-sell opportunities across the bank’s existing relationships.' }
+        ]
+      },
+      {
+        id: 'commercial',
+        title: 'Commercial Lending',
+        short: 'Commercial',
+        color: '#a54f77',
+        summary: 'Commercial Lending is about more focused growth motions: better targeting, sharper prioritization, and faster path to revenue.',
+        tags: ['Prospecting','Net new growth','Who to call today'],
+        useCases: [
+          { title: 'Prospect prioritization', detail: 'Use AI to surface the highest-potential prospects instead of relying on static target lists.' },
+          { title: 'Daily call-on guidance', detail: 'Generate “who to call on today” views based on opportunity signals and relationship context.' }
+        ]
+      },
+      {
+        id: 'retail',
+        title: 'Retail Banking / Branch & ATM Network',
+        short: 'Retail',
+        color: '#375fa8',
+        summary: 'Retail banking use cases combine operational optimization with frontline enablement, making this a strong lane for measurable efficiency gains.',
+        tags: ['Cash optimization','Staffing','Frontline copilot'],
+        useCases: [
+          { title: 'Branch and ATM cash optimization', detail: 'Treat cash as a non-earning asset and optimize balances using seasonality, events, and usage patterns.' },
+          { title: 'Location and staffing modeling', detail: 'Use customer behavior, demographics, and profitability patterns to improve staffing and footprint decisions.' },
+          { title: 'Conversational operational data access', detail: 'Let teams query loan trial balances, deposit exceptions, and similar data without manual report chasing.' },
+          { title: 'Teller copilot and situational assistance', detail: 'Support real-time Q&A, training, and process walkthroughs at the point of work.' }
+        ]
+      },
+      {
+        id: 'fraud',
+        title: 'Fraud',
+        short: 'Fraud',
+        color: '#7b3f00',
+        summary: 'Fraud teams benefit when the bank can connect transaction data, alerts, notes, and historical outcomes into one operating picture.',
+        tags: ['Case context','Trend analysis','Playbooks'],
+        useCases: [
+          { title: 'Cross-team fraud case coordination', detail: 'Centralize knowledge and workflow context so cases move faster across functions.' },
+          { title: 'Faster fraud trend identification', detail: 'Pull signals from transaction data, alerts, and case notes to spot patterns sooner.' },
+          { title: 'Better training and response playbooks', detail: 'Use historical incidents and outcomes to improve how teams prepare and respond.' }
+        ]
+      }
+    ];
+
+    const honeycomb = document.getElementById('honeycomb');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailSummary = document.getElementById('detailSummary');
+    const detailGrid = document.getElementById('detailGrid');
+    const detailTags = document.getElementById('detailTags');
+    const detailAccent = document.getElementById('detailAccent');
+
+    function polygonPoints(cx, cy, size) {
+      const points = [
+        [cx, cy - size],
+        [cx + (Math.sqrt(3) / 2) * size, cy - size / 2],
+        [cx + (Math.sqrt(3) / 2) * size, cy + size / 2],
+        [cx, cy + size],
+        [cx - (Math.sqrt(3) / 2) * size, cy + size / 2],
+        [cx - (Math.sqrt(3) / 2) * size, cy - size / 2]
+      ];
+      return points.map(([x, y]) => `${x},${y}`).join(' ');
+    }
+
+    function labelLines(label) {
+      return label.split(' ');
+    }
+
+    function renderHoneycomb() {
+      const size = 78;
+      const positions = [
+        { x: 140, y: 96 },
+        { x: 275, y: 96 },
+        { x: 410, y: 96 },
+        { x: 207.5, y: 213 },
+        { x: 342.5, y: 213 },
+        { x: 140, y: 330 },
+        { x: 275, y: 330 },
+        { x: 410, y: 330 }
+      ];
+
+      honeycomb.innerHTML = `
+        <svg class="honeycomb-svg" viewBox="0 0 550 430" aria-label="Use case segment honeycomb" role="img"></svg>
+      `;
+
+      const svg = honeycomb.querySelector('svg');
+
+      segmentData.forEach((segment, index) => {
+        const { x, y } = positions[index];
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        group.setAttribute('class', `hex-node${index === 0 ? ' active' : ''}`);
+        group.setAttribute('data-id', segment.id);
+        group.setAttribute('tabindex', '0');
+        group.setAttribute('role', 'button');
+        group.setAttribute('aria-label', segment.title);
+
+        const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        polygon.setAttribute('class', 'hex-shape');
+        polygon.setAttribute('points', polygonPoints(x, y, size));
+        polygon.setAttribute('fill', segment.color);
+
+        const mini = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        mini.setAttribute('class', 'hex-mini');
+        mini.setAttribute('x', x);
+        mini.setAttribute('y', y - 18);
+        mini.setAttribute('text-anchor', 'middle');
+        mini.textContent = 'SEGMENT';
+
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('class', 'hex-label');
+        label.setAttribute('text-anchor', 'middle');
+
+        const lines = labelLines(segment.short);
+        const baseY = lines.length > 1 ? y - 2 : y + 5;
+
+        lines.forEach((line, lineIndex) => {
+          const tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+          tspan.setAttribute('x', x);
+          tspan.setAttribute('y', baseY + lineIndex * 19);
+          tspan.textContent = line;
+          label.appendChild(tspan);
+        });
+
+        group.appendChild(polygon);
+        group.appendChild(mini);
+        group.appendChild(label);
+
+        group.addEventListener('click', () => selectSegment(segment.id));
+        group.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            selectSegment(segment.id);
+          }
+        });
+
+        svg.appendChild(group);
+      });
+    }
+
+    function selectSegment(id) {
+      const selected = segmentData.find(s => s.id === id);
+      document.querySelectorAll('.hex-node').forEach((el) => {
+        el.classList.toggle('active', el.dataset.id === id);
+      });
+
+      detailTitle.textContent = selected.title;
+      detailSummary.textContent = selected.summary;
+      detailAccent.style.background = selected.color;
+      detailAccent.style.boxShadow = `0 0 0 6px ${hexToRgba(selected.color, 0.12)}`;
+
+      detailTags.innerHTML = selected.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+      detailGrid.innerHTML = selected.useCases.map(item => `
+        <div class="detail-item fade-card">
+          <strong>${item.title}</strong>
+          <span>${item.detail}</span>
+        </div>
+      `).join('');
+    }
+
+    function hexToRgba(hex, opacity){
+      const clean = hex.replace('#','');
+      const bigint = parseInt(clean,16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+    }
+
+    renderHoneycomb();
+    selectSegment('cross-bank');
+
+    function prepareChartsForPrint() {
+      document.querySelectorAll('[_echarts_instance_]').forEach(function(el) {
+        var chart = echarts.getInstanceByDom(el);
+        if (!chart) return;
+        var img = new Image();
+        img.src = chart.getDataURL({ type: 'png', pixelRatio: 2 });
+        img.className = 'print-chart-img';
+        img.style.cssText =
+          'width:100%;height:100%;object-fit:contain;' +
+          'position:absolute;top:0;left:0;z-index:10;';
+        el.dataset.prevPosition = el.style.position;
+        el.style.position = 'relative';
+        el.appendChild(img);
+      });
+    }
+
+    function restoreChartsAfterPrint() {
+      document.querySelectorAll('[_echarts_instance_]').forEach(function(el) {
+        var img = el.querySelector('.print-chart-img');
+        if (!img) return;
+        img.remove();
+        el.style.position = el.dataset.prevPosition || '';
+        delete el.dataset.prevPosition;
+      });
+    }
+
+    window.addEventListener('beforeprint', prepareChartsForPrint);
+    window.addEventListener('afterprint', restoreChartsAfterPrint);
+  </script>
+
+  <script>
+    window.GleanBridge.postMessage({
+      actionId: 'export-pdf',
+      type: 'glean-add-menu',
+      metadata: { label: 'Export as PDF', icon: 'export' }
+    });
+    window.GleanBridge.onMessage('action', function(data) {
+      if (data.actionId === 'export-pdf') {
+        window.print();
+      }
+    });
+  </script>
+</body>
+</html>
